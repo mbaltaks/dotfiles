@@ -71,6 +71,9 @@ path_prepend "$HOME/Applications/Visual Studio Code.app/Contents/Resources/app/b
 path_prepend "$HOME/Applications/p4merge.app/Contents/MacOS"
 
 PATH="${NEWPATH}:${PATH}"
+# Drop repeats of folders the system PATH already had. The first copy stays, so
+# the order above still decides which tool runs.
+PATH="$(printf '%s' "$PATH" | awk -v RS=: -v ORS=: '!seen[$0]++' | sed 's/:$//')"
 export PATH
 
 # NEW_C_INCLUDE_PATH=${C_INCLUDE_PATH}:/opt/local/include
